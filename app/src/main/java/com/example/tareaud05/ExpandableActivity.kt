@@ -1,5 +1,6 @@
 package com.example.tareaud05
 
+import android.app.Activity
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -31,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
@@ -43,8 +45,12 @@ fun ExpandableAnimation(navController: NavController) {
             TopAppBar(
                 title = { Text("Texto Expandible") },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) { // Botón volver atrás
-                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                    val context = LocalContext.current
+                    IconButton(onClick = {
+                        val activity = context as? Activity
+                        activity?.finish()
+                    }) { // Botón cerrar
+                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Cerrar")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
